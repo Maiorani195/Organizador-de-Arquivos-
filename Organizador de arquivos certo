@@ -1,0 +1,50 @@
+import os
+import shutil
+
+# DEFINIÇÃO DA PASTA ORIGEM
+pasta_origem = r"C:\Users\ferna\OneDrive\Desktop\Organizador Inteligente de Arquivos 2\pasta_origem"
+
+# DEFINIÇÃO DAS PASTAS DE DESTINO  ( os.path join para criar caminhos corretos entre pastas diferentes)
+pasta_origem_imagens = os.path.join(pasta_origem, "Pasta_de_imagens")
+pasta_origem_documentos = os.path.join(pasta_origem, "Pasta_de_documentos")
+pasta_origem_videos = os.path.join(pasta_origem, "Pasta_de_videos")
+pasta_origem_musicas = os.path.join(pasta_origem, "Pasta_de_musicas")
+pasta_origem_outros = os.path.join(pasta_origem, "Pasta_de_outros")
+
+# Criar as pastas de destino se não existirem ( criando as pastas de destino dos arquivos (makedirs cria pastas ))
+for pasta in [pasta_origem_imagens, pasta_origem_documentos, pasta_origem_videos, pasta_origem_musicas, pasta_origem_outros]:
+    os.makedirs(pasta, exist_ok=True)
+
+# Listar arquivos na pasta origem (Aqui é quando listamos as pastas e arquivos dentro da pasta origem)
+arquivos = os.listdir(pasta_origem)
+arquivos_organizados = 0
+
+# ORGANIZAÇÃO DOS ARQUIVOS
+for arquivo in arquivos:
+    caminho_completo = os.path.join(pasta_origem, arquivo)
+    
+    # Pular se for uma pasta ( se for uma pasta, ele não tenta mover , mas se for arquivo ele move )
+    if os.path.isdir(caminho_completo):
+        continue
+    
+    #Aqui ele verifica como acaba o arquivo (endswith) e move para a pasta correta(shutil.move) 
+    if arquivo.lower().endswith((".jpg", ".png", ".gif")):
+        shutil.move(caminho_completo, os.path.join(pasta_origem_imagens, arquivo))
+        arquivos_organizados += 1
+        
+    elif arquivo.lower().endswith((".doc", ".docx", ".txt", ".pdf")):
+        shutil.move(caminho_completo, os.path.join(pasta_origem_documentos, arquivo))
+        arquivos_organizados += 1
+    
+    elif arquivo.lower().endswith((".mp4", ".avi", ".mkv")):
+        shutil.move(caminho_completo, os.path.join(pasta_origem_videos, arquivo))
+        arquivos_organizados += 1
+    elif arquivo.lower().endswith((".mp3", ".wav", ".flac")):
+        shutil.move(caminho_completo, os.path.join(pasta_origem_musicas, arquivo))
+        arquivos_organizados += 1
+    #Aqui está a exceção, se nao for nenhum dos tipos de cima ele vai para a pasta de outros arquivos.
+    else:
+        shutil.move(caminho_completo, os.path.join(pasta_origem_outros, arquivo))
+        arquivos_organizados += 1
+# Resultado final
+print(f"{arquivos_organizados} arquivos organizados com sucesso.")
